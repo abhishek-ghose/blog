@@ -10,8 +10,16 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
+  
+  
+  
   <title>Bayesian Optimization, Part 2: Acquisition Functions</title>
-  <meta name="description" content="">
+  <meta name="description" content="Abhishek Ghose on (mostly) Machine AI/ML, math, puzzles and programming.">
+  <meta property="og:title" content="Bayesian Optimization, Part 2: Acquisition Functions">
+  <meta property="og:description" content="Abhishek Ghose on (mostly) Machine AI/ML, math, puzzles and programming.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://blog.quipu-strands.com/bayesopt_2_acq_fns">
+  <meta property="og:image" content="https://blog.quipu-strands.com/assets/share_card.jpeg">
   <link href="https://fonts.googleapis.com/css?family=EB+Garamond" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Alegreya" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css?family=Libre+Baskerville" rel="stylesheet">
@@ -99,16 +107,16 @@
   <header class="post-header">
     <h1 class="post-title" itemprop="name headline">Bayesian Optimization, Part 2: Acquisition Functions</h1>
     <p class="post-meta">
-      <time datetime="2023-11-19T00:30:00+05:30" itemprop="datePublished">
+      <time datetime="2023-11-18T11:00:00-08:00" itemprop="datePublished">
         
-        Created: Nov 19, 2023.    Last major update:
+        Created: Nov 18, 2023.    Last major update:
         Jan 15, 2024. 
       </time>
     
     <br/>Tags:
         
           <a style="color: #fb8500" href="/archive.html#ai-ml">
-            #ai-ml
+             &middot;ai-ml
           </a>
         
     
@@ -239,13 +247,15 @@ Now we take a look at the other pillar BayesOpt rests on: acquisition functions.
 <span class="n">t1</span> <span class="o">=</span> <span class="n">timeit</span><span class="p">.</span><span class="n">timeit</span><span class="p">(</span><span class="n">different_normals</span><span class="p">,</span> <span class="nb">globals</span><span class="o">=</span><span class="nb">globals</span><span class="p">(),</span> <span class="n">number</span><span class="o">=</span><span class="n">repeat</span><span class="p">)</span>
 <span class="n">t2</span> <span class="o">=</span> <span class="n">timeit</span><span class="p">.</span><span class="n">timeit</span><span class="p">(</span><span class="n">standard_normal</span><span class="p">,</span> <span class="nb">globals</span><span class="o">=</span><span class="nb">globals</span><span class="p">(),</span> <span class="n">number</span><span class="o">=</span><span class="n">repeat</span><span class="p">)</span>
 
-<span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"Using different Normals: </span><span class="si">{</span><span class="n">t1</span><span class="o">/</span><span class="n">repeat</span><span class="p">:.</span><span class="mi">04</span><span class="n">f</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
-<span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"Using Standard Normal: </span><span class="si">{</span><span class="n">t2</span><span class="o">/</span><span class="n">repeat</span><span class="p">:.</span><span class="mi">04</span><span class="n">f</span><span class="si">}</span><span class="s">"</span><span class="p">)</span></code></pre></figure>
+<span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"Using different Normals: </span><span class="si">{</span><span class="n">t1</span><span class="o">/</span><span class="n">repeat</span><span class="si">:</span><span class="p">.</span><span class="mi">04</span><span class="n">f</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+<span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"Using Standard Normal: </span><span class="si">{</span><span class="n">t2</span><span class="o">/</span><span class="n">repeat</span><span class="si">:</span><span class="p">.</span><span class="mi">04</span><span class="n">f</span><span class="si">}</span><span class="s">"</span><span class="p">)</span></code></pre></figure>
 
 <p>Here’s the output:</p>
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Using different Normals: 0.5551
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre>Using different Normals: 0.5551
 Using Standard Normal: 0.0004
-</code></pre></div></div>
+</pre></td></tr></tbody></table></code></pre></div></div>
 
 <p>Using the standard Normal is almost <strong>1400x faster</strong>! You can verify the computed values are identical -  this is not shown above.</p>
 
@@ -1181,7 +1191,7 @@ This is the output of the above code:</p>
       </div>
 
       <div class="footer-col footer-col-3">
-        <p></p>
+        <p>Abhishek Ghose on (mostly) Machine AI/ML, math, puzzles and programming.</p>
       </div>
     </div>
 
