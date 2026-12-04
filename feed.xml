@@ -5,8 +5,73 @@
         <title>A Not-So Primordial Soup</title>
         <link>https://blog.quipu-strands.com</link>
         <atom:link href="https://blog.quipu-strands.com/feed.xml" rel="self" type="application/rss+xml" />
-        <description></description>
-        <lastBuildDate>Tue, 03 Feb 2026 00:51:19 -0800</lastBuildDate>
+        <description>Abhishek Ghose on (mostly) AI/ML, math, puzzles and programming.</description>
+        <lastBuildDate>Fri, 04 Dec 2026 13:38:30 -0800</lastBuildDate>
+        
+        <item>
+            <title>Lengths of Binary Strings</title>
+            <link>
+                https://blog.quipu-strands.com/binary-length
+            </link>
+            <description>
+                &lt;script&gt;
+window.MathJax = {
+  loader: {load: [&#39;[tex]/ams&#39;]},   // &lt;-- important in v3
+  tex: {
+    tags: &#39;ams&#39;,
+    packages: {&#39;[+]&#39;: [&#39;ams&#39;]}
+  }
+};
+&lt;/script&gt;
+
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&quot;&gt;&lt;/script&gt;
+
+&lt;p&gt;I began my day today with this &lt;a href=&quot;https://eli.thegreenplace.net/2026/how-big-are-factorials/&quot;&gt;interesting question&lt;/a&gt; about how large factorials are in terms of digits. Which brought back another interesting question I had to answer many years ago: if you represent a number \(n\) in both decimal and binary, how much more space is writing the binary string expected to take? And by space I mean character length. I forget the context but I haven’t posted in a while, and this is a delightful little problem!&lt;/p&gt;
+
+&lt;p&gt;Here are some examples of decimal to binary conversions, and the binary-to-decimal length ratio:&lt;/p&gt;
+
+&lt;table class=&quot;bordered-table&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Decimal&lt;/th&gt;
+      &lt;th&gt;Binary&lt;/th&gt;
+      &lt;th&gt;Length&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;3&lt;/td&gt;
+      &lt;td&gt;11&lt;/td&gt;
+      &lt;td&gt;2x&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;400&lt;/td&gt;
+      &lt;td&gt;110010000&lt;/td&gt;
+      &lt;td&gt;3x&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;99&lt;/td&gt;
+      &lt;td&gt;1100011&lt;/td&gt;
+      &lt;td&gt;3.5x&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;5000&lt;/td&gt;
+      &lt;td&gt;1001110001000&lt;/td&gt;
+      &lt;td&gt;3.25x&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;br /&gt;
+My question is: what is an approximate value for the last column? Especially for large \(n\).&lt;/p&gt;
+
+&lt;p&gt;To answer, first think about how we might mathematically calculate the string length of a numb...
+            </description>
+            <pubDate>Wed, 16 Sep 2026 10:00:00 -0700</pubDate>
+            <guid>
+                https://blog.quipu-strands.com/binary-length
+            </guid>
+        </item>
         
         <item>
             <title>The Gumbel-Max Trick</title>
@@ -14,27 +79,30 @@
                 https://blog.quipu-strands.com/gumbel
             </link>
             <description>
-                &lt;script type=&quot;text/javascript&quot; async=&quot;&quot; src=&quot;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&quot;&gt;
+                &lt;script&gt;
+window.MathJax = {
+  loader: {load: [&#39;[tex]/ams&#39;]},   // &lt;-- important in v3
+  tex: {
+    tags: &#39;ams&#39;,
+    packages: {&#39;[+]&#39;: [&#39;ams&#39;]}
+  }
+};
 &lt;/script&gt;
 
+&lt;script src=&quot;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&quot;&gt;&lt;/script&gt;
+
 &lt;figure&gt;
-  &lt;p&gt;&lt;img src=&quot;/assets/gumbel/loaded_die_banner.png&quot; alt=&quot;biased_die&quot; width=&quot;100%&quot; /&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;img src=&quot;/assets/gumbel/loaded_die_banner_credits.png&quot; alt=&quot;biased_die&quot; width=&quot;100%&quot; /&gt;&lt;/p&gt;
 
   &lt;figcaption style=&quot;text-align:center; color: #777;&quot;&gt;
 
   &lt;/figcaption&gt;
 &lt;/figure&gt;
 
-&lt;p&gt;When we set out to learn a function or some property of it (like its maximum), we hope it is &lt;em&gt;differentiable&lt;/em&gt;, because that means we have at our disposal a host of well-studied, and often fast, techniques. But sometimes we are not so lucky - and then there are broadly two options: (a) use a technique that doesn’t rely on differentiability, e.g., Bayesian Optimization, or (b) use an approximation that is differentiable. The topic of this post is a very useful and elegant instance of the latter. It’s a technique to make sampling from a categorical distribution differentiable, using the &lt;em&gt;Gumbel&lt;/em&gt; distribution &lt;a class=&quot;citation&quot; href=&quot;#mcfadden_conditional_1974&quot;&gt;(McFadden, 1974; Jang et al., 2017; Maddison et al., 2017)&lt;/a&gt;. The need to differentiate through the categorical distribution shows up in various places &lt;a class=&quot;citation&quot; href=&quot;#gumbel_review&quot;&gt;(Huijben et al., 2023)&lt;/a&gt;. About the trick, &lt;a href=&quot;https://arxiv.org/pdf/1903.06059&quot;&gt;this&lt;/a&gt; paper &lt;a class=&quot;citation&quot; href=&quot;#DBLP:journals/corr/abs-1903-06059&quot;&gt;(Kool et al., 2019)&lt;/a&gt; says:&lt;/p&gt;
+&lt;p&gt;When we set out to learn a function or some property of it (like its maximum), we hope it is &lt;em&gt;differentiable&lt;/em&gt;, because that means we have at our disposal a host of well-studied, and often fast, techniques. But sometimes we are not so lucky - and then there are broadly two options: (a) use a technique that doesn’t rely on differentiability, e.g., Bayesian Optimization, or (b) use an approximation that is differentiable. The topic of this post is a very useful and elegant instance of the latter. It’s a technique to make sampling from a categorical distribution differentiable, using the &lt;em&gt;Gumbel&lt;/em&gt; distribution &lt;a class=&quot;citation&quot; href=&quot;#mcfadden_conditional_1974&quot;&gt;(McFadden, 1974; Jang et al., 2017; Maddison et al., 2017)&lt;/a&gt;. The need to differentiate through the categorical distribution shows up in various places &lt;a class=&quot;citation&quot; href=&quot;#gumbel_review&quot;&gt;(Huijben et al., 2023)&lt;/a&gt;. JAX &lt;a href=&quot;https://docs.jax.dev/en/latest/_autosummary/jax.random.categorical.html&quot;&gt;implements&lt;/a&gt; a differentiable version of categorical sampling using the Gumbel-max trick. About it &lt;a class=&quot;citation&quot; href=&quot;#DBLP:journals/corr/abs-1903-06059&quot;&gt;Kool, van Hoof, &amp;amp; Welling (2019)&lt;/a&gt; says:&lt;/p&gt;
 
 &lt;blockquote&gt;
-  &lt;p&gt;We think the Gumbel-Max trick is like a magic trick.&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;p&gt;I agree! Let’s get started.&lt;/p&gt;
-
-&lt;ul id=&quot;markdown-toc&quot;&gt;
-  &lt;li&gt;&lt;a href=&quot;#why-differentiability&quot; id=&quot;markdown-toc-why-differentiability&quot;&gt;Why Differentiability&lt;/...
+  &lt;p&gt;We think the...
             </description>
             <pubDate>Tue, 03 Feb 2026 00:38:00 -0800</pubDate>
             <guid>
@@ -237,11 +305,11 @@ Now we take a look at the other pillar BayesOpt rests on: acquisition functions.
 &lt;ul&gt;
   &lt;li&gt;Hyperparameter Optimization (HPO) &lt;a class=&quot;citation&quot; href=&quot;#bayesopt_is_superior&quot;&gt;(Turner et al., 2021)&lt;/a&gt;.&lt;/li&gt;
   &lt;li&gt;Neural Architecture Search (NAS) &lt;a class=&quot;citation&quot; href=&quot;#white2019bananas&quot;&gt;(White et al., 2021)&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;Prompt Optimization for LLMs &lt;a class=&quot;citation&quot; href=&quot;#opsahl-ong-etal-2024-optimizing&quot;&gt;(Opsahl-Ong et al., 2024)&lt;/a&gt;.&lt;/li&gt;
   &lt;li&gt;Molecule discovery &lt;a class=&quot;citation&quot; href=&quot;#LSBO_paper&quot;&gt;(Gómez-Bombarelli et al., 2018)&lt;/a&gt;.&lt;/li&gt;
   &lt;li&gt;Liquid chromatography &lt;a class=&quot;citation&quot; href=&quot;#BOELRIJK2023340789&quot;&gt;(Boelrijk et al., 2023)&lt;/a&gt;.&lt;/li&gt;
   &lt;li&gt;Creating low-carbon concrete &lt;a class=&quot;citation&quot; href=&quot;#ament2023sustainable&quot;&gt;(Ament et al., 2023)&lt;/a&gt;.&lt;/li&gt;
-  &lt;li&gt;Plasma control in nuclear fusion &lt;a class=&quot;citation&quot; href=&quot;#mehta2022an&quot;&gt;(Mehta et al., 2022)&lt;/a&gt;.&lt;/li&gt;
-  &lt;li&gt;Parameter tuning for lasers &lt;a class=&quot;citation&quot; href=&quot;#20.500.11850/385...
+  &lt;li&gt;Plasma control in nuclear fusion &lt;a class=&quot;citation&quot; hr...
             </description>
             <pubDate>Sat, 18 Nov 2023 11:00:00 -0800</pubDate>
             <guid>
@@ -300,7 +368,7 @@ Now we take a look at the other pillar BayesOpt rests on: acquisition functions.
 
 &lt;/script&gt;
 
-&lt;p&gt;Moving to a new place can be hectic and tiresome. I am moving my blog, from &lt;a href=&quot;http://quipu-strands.blogspot.com/&quot;&gt;here&lt;/a&gt;, and it’s none of those.&lt;sup id=&quot;fnref:1&quot; role=&quot;doc-noteref&quot;&gt;&lt;a href=&quot;#fn:1&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot;&gt;1&lt;/a&gt;&lt;/sup&gt; /s&lt;/p&gt;
+&lt;p&gt;Moving to a new place can be hectic and tiresome. I am moving my blog, from &lt;a href=&quot;http://quipu-strands.blogspot.com/&quot;&gt;here&lt;/a&gt;, and it’s none of those.&lt;sup id=&quot;fnref:1&quot;&gt;&lt;a href=&quot;#fn:1&quot; class=&quot;footnote&quot; rel=&quot;footnote&quot; role=&quot;doc-noteref&quot;&gt;1&lt;/a&gt;&lt;/sup&gt; /s&lt;/p&gt;
 
 &lt;p&gt;I tend towards writing technical posts when I tend towards writing at all these days, and &lt;a href=&quot;https://www.blogger.com&quot;&gt;blogger&lt;/a&gt; doesn’t give me the presentation options I need. So, for now, its GitHub pages, but with my own domain. That way, if I decide to move again, my (almost non-existent) readers won’t be sent scrambling to find my (almost non-existent) content.&lt;/p&gt;
 
